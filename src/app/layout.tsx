@@ -65,11 +65,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Step 1: Include Adcash library */}
+        {/* AdMaven ad script */}
         <Script
-          id="aclib"
-          type="text/javascript"
-          src="//accdn.com/script/aclib.js"
+          id="admaven"
+          data-cfasync="false"
+          src="//d7oc8z3lu6svo.cloudfront.net/?lzcod=1737875"
           strategy="beforeInteractive"
         />
       </head>
@@ -80,17 +80,6 @@ export default function RootLayout({
           <Preloader />
         </Suspense>
         {children}
-
-        
-
-        {/* Step 2: Put the tag script on the page */}
-        <Script id="adcash-autotag" strategy="afterInteractive">
-          {`
-            aclib.runPop({
-             zoneId: '12382050',
-            });
-          `}
-        </Script>
       </body>
       <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || "G-JHT2TCB200"} />
     </html>
